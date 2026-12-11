@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUBU Care | Little Care. Big Adventures.</title>
+<meta name="description" content="BUBU Care — gentle baby & kids care, made in India. Kids shampoo, conditioner, body wash, body lotion and sunscreen. Little Care. Big Love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6EC;
+  --cream-2:#FFEDD8;
+  --ink:#5C3A2E;
+  --plum:#6E1F2A;
+  --coral:#F2703F;
+  --coral-deep:#E94E1B;
+  --tan:#E8C39A;
+  --tan-deep:#D9A86C;
+  --sky:#BFE3F2;
+  --mint:#D8EDC4;
+  --butter:#FFE9A8;
+  --lavender:#E3D7F5;
+  --aqua:#C4EAF2;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Nunito',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--coral);color:#fff}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.diamond{color:var(--coral);font-size:.55em;vertical-align:middle}
+
+/* ---------- Preloader ---------- */
+#preloader{position:fixed;inset:0;background:var(--cream);z-index:200;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+#preloader .pct{font-family:var(--serif);font-weight:900;font-size:clamp(64px,14vw,140px);color:var(--coral-deep);line-height:1}
+#preloader .fall{position:absolute;top:-40px;animation:fall linear infinite;opacity:.9}
+@keyframes fall{to{transform:translateY(115vh) rotate(320deg)}}
+
+/* ---------- Header ---------- */
+header{position:absolute;top:0;left:0;right:0;z-index:60;display:flex;align-items:flex-start;justify-content:space-between;padding:22px clamp(18px,4vw,48px)}
+.head-left{display:flex;gap:10px;align-items:center}
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.14em;padding:9px 18px;cursor:pointer;transition:background .25s,color .25s}
+.pill-btn:hover{background:var(--ink);color:var(--cream)}
+.pill-btn.filled{background:var(--coral);border-color:var(--coral);color:#fff}
+.logo{text-align:center;line-height:1}
+.logo .blob{display:inline-block;background:var(--tan);border-radius:58% 42% 55% 45%/52% 58% 42% 48%;padding:10px 30px 12px;transform:rotate(-2deg)}
+.logo .blob span{font-family:var(--sans);font-weight:900;font-size:clamp(30px,5vw,44px);letter-spacing:.04em;color:#fff}
+.logo .tag{margin-top:8px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(13px,2vw,17px);color:var(--ink)}
+
+/* ---------- Menu overlay ---------- */
+#menu{position:fixed;inset:0;background:var(--coral);z-index:100;transform:translateY(-100%);transition:transform .65s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column;padding:22px clamp(18px,4vw,48px) 34px;visibility:hidden}
+#menu.open{transform:translateY(0);visibility:visible}
+#menu .menu-top{display:flex;align-items:flex-start;justify-content:space-between}
+#menu .logo .blob{background:rgba(255,246,236,.25)}
+#menu .logo .tag{color:var(--cream)}
+#menu nav{margin-top:6vh}
+#menu nav a{display:flex;align-items:baseline;gap:18px;font-family:var(--serif);font-weight:900;text-transform:uppercase;font-size:clamp(38px,8.5vw,84px);line-height:1.12;color:var(--plum);padding:10px 0;border-bottom:1px solid rgba(110,31,42,.35);transition:color .25s,padding-left .25s}
+#menu nav a:hover{color:var(--cream);padding-left:14px}
+#menu nav a .diamond{color:var(--cream);opacity:0}
+#menu nav a.active{color:var(--cream)}
+#menu nav a.active .diamond{opacity:1}
+#menu .menu-sub{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;font-weight:900;letter-spacing:.12em;font-size:15px;color:var(--plum);text-transform:uppercase}
+#menu .menu-sub a:hover{color:var(--cream)}
+#menu .menu-foot{margin-top:auto;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(110,31,42,.75);font-weight:700}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:150px 0 0;overflow:hidden;background:radial-gradient(ellipse 90% 60% at 50% 30%,#FFFDF8 0%,var(--cream) 70%)}
+.hero .eyebrow{font-weight:900;letter-spacing:.34em;font-size:12px;text-transform:uppercase;color:var(--coral-deep);text-align:center;padding:0 20px}
+.orbit{position:relative;width:100%;height:min(52vh,480px);margin-top:10px;perspective:1200px}
+.orbit .item{position:absolute;left:50%;top:50%;width:clamp(150px,24vw,230px);transform-origin:center;will-change:transform,opacity,filter;cursor:pointer}
+.orbit .item .bottle{filter:drop-shadow(0 24px 28px rgba(92,58,46,.22))}
+.orbit .item .cap{text-align:center;margin-top:14px;font-family:var(--serif);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px;color:var(--ink);opacity:0;transition:opacity .4s}
+.orbit .item.center .cap{opacity:1}
+.arch-wrap{position:relative;width:min(680px,92vw);margin-top:auto;transform:translateY(46%)}
+.arch{background:var(--plum);border-radius:999px 999px 0 0;aspect-ratio:2/1.15;display:flex;flex-direction:column;align-items:center;padding-top:9%}
+.arch .ring{width:min(300px,52vw);animation:spin 26s linear infinite}
+.arch .ring text{font-family:var(--serif);font-weight:700;letter-spacing:.32em;fill:var(--coral);font-size:15.5px;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arch .scroll-cue{margin-top:6px;color:var(--cream);font-family:var(--serif);letter-spacing:.42em;font-size:12px;text-transform:uppercase;text-align:center}
+.arch .scroll-cue .arr{display:block;margin-top:8px;font-size:16px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-star{position:absolute;color:var(--tan-deep);opacity:.55;animation:twinkle 3.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85) rotate(0deg)}50%{opacity:.8;transform:scale(1.1) rotate(18deg)}}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--plum);color:var(--cream);overflow:hidden;padding:16px 0;white-space:nowrap}
+.marquee .track{display:inline-block;animation:marq 30s linear infinite;font-family:var(--serif);font-weight:700;text-transform:uppercase;letter-spacing:.22em;font-size:17px}
+.marquee .track span{margin:0 26px}
+.marquee .diamond{color:var(--coral)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(70px,11vw,130px) clamp(18px,5vw,64px)}
+.sec-head{max-width:1200px;margin:0 auto}
+.eyebrow{font-weight:900;letter-spacing:.34em;font-size:12px;text-transform:uppercase;color:var(--coral-deep)}
+h2.title{font-family:var(--serif);font-weight:900;text-transform:uppercase;font-size:clamp(42px,8vw,92px);line-height:1.02;color:var(--coral);margin:14px 0 10px}
+h2.title em{font-style:italic;text-transform:none;color:var(--plum)}
+.lede{max-width:640px;font-size:19px;color:var(--ink)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Products ---------- */
+#products{background:linear-gradient(var(--cream),var(--cream-2))}
+.prod-row{display:flex;gap:22px;overflow-x:auto;padding:44px clamp(18px,5vw,64px) 26px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.prod-row::-webkit-scrollbar{display:none}
+.prod-card{flex:0 0 min(340px,82vw);scroll-snap-align:start;border-radius:26px;padding:34px 28px 28px;position:relative;overflow:hidden;transition:transform .35s ease}
+.prod-card:hover{transform:translateY(-8px) rotate(-.6deg)}
+.prod-card .bottle{height:270px;margin:0 auto;filter:drop-shadow(0 18px 20px rgba(92,58,46,.20))}
+.prod-card h3{font-family:var(--serif);font-weight:900;text-transform:uppercase;font-size:27px;line-height:1.1;color:var(--plum);margin-top:22px}
+.prod-card .sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink);margin-top:4px}
+.prod-card .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1.5px solid rgba(92,58,46,.55);border-radius:999px;padding:4px 13px;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.prod-card .friend{margin-top:16px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(92,58,46,.75)}
+.prod-card .friend b{color:var(--plum)}
+.bg-sky{background:var(--sky)} .bg-mint{background:var(--mint)} .bg-butter{background:var(--butter)}
+.bg-lavender{background:var(--lavender)} .bg-aqua{background:var(--aqua)}
+.cta-row{max-width:1200px;margin:26px auto 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--plum);color:var(--cream);border-radius:999px;padding:15px 30px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:14px;transition:background .25s,transform .25s}
+.btn:hover{background:var(--coral-deep);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+.btn.ghost:hover{background:var(--plum);color:var(--cream)}
+.cta-note{font-family:var(--serif);font-style:italic;font-size:17px}
+
+/* ---------- Characters ---------- */
+.friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;max-width:1200px;margin:48px auto 0}
+.friend-card{border-radius:999px 999px 26px 26px;padding:44px 24px 30px;text-align:center;transition:transform .35s ease}
+.friend-card:hover{transform:translateY(-8px)}
+.friend-card .face{width:104px;height:104px;margin:0 auto;border-radius:50%;background:rgba(255,253,248,.75);display:flex;align-items:center;justify-content:center}
+.friend-card h3{font-family:var(--serif);font-weight:900;text-transform:uppercase;font-size:25px;color:var(--plum);margin-top:18px}
+.friend-card .who{font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-deep);margin-top:2px}
+.friend-card p{font-family:var(--serif);font-style:italic;font-size:17px;margin-top:12px;line-height:1.45}
+.friend-card .makes{margin-top:16px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(92,58,46,.8)}
+
+/* ---------- Our care ---------- */
+#care{background:var(--plum);color:var(--cream)}
+#care .eyebrow{color:var(--tan)}
+#care h2.title{color:var(--coral)}
+#care h2.title em{color:var(--cream)}
+#care .lede{color:rgba(255,246,236,.88)}
+.care-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:1200px;margin:52px auto 0}
+.care-card{border:1.5px solid rgba(255,246,236,.28);border-radius:26px;padding:34px 28px;transition:background .3s,transform .3s}
+.care-card:hover{background:rgba(255,246,236,.07);transform:translateY(-6px)}
+.care-card .num{font-family:var(--serif);font-style:italic;font-weight:700;font-size:20px;color:var(--tan)}
+.care-card h3{font-family:var(--serif);font-weight:900;text-transform:uppercase;font-size:24px;line-height:1.15;margin:12px 0 10px;color:var(--cream)}
+.care-card p{color:rgba(255,246,236,.85);font-size:16.5px}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);max-width:1200px;margin:0 auto;align-items:center}
+.about-art{position:relative;border-radius:26px;background:linear-gradient(160deg,var(--butter),var(--cream-2) 55%,var(--sky));min-height:440px;overflow:hidden;display:flex;align-items:flex-end;padding:34px}
+.about-art .overlay{font-family:var(--serif);font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.6vw,40px);line-height:1.12;color:var(--plum)}
+.about-art .overlay em{font-style:italic;text-transform:none;color:var(--coral-deep)}
+.about-copy p{margin-top:18px;font-size:18.5px}
+.about-copy .sig{margin-top:26px;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--plum)}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+/* ---------- Contact ---------- */
+#contact{text-align:center;position:relative;overflow:hidden}
+#contact h2.title{margin-left:auto;margin-right:auto}
+#contact .lede{margin:0 auto}
+#contact .btn{margin-top:34px}
+.contact-star{position:absolute;color:var(--tan-deep);opacity:.5}
+
+/* ---------- Footer ---------- */
+footer{background:var(--plum);color:var(--cream);padding:70px clamp(18px,5vw,64px) 34px;overflow:hidden}
+.foot-word{font-family:var(--serif);font-weight:900;font-size:clamp(72px,17vw,240px);line-height:.95;color:var(--coral);text-align:center;letter-spacing:.01em}
+.foot-word em{font-style:italic;font-size:.42em;color:var(--cream);vertical-align:baseline}
+.foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:36px;max-width:1200px;margin:56px auto 0}
+.foot-cols h4{font-size:13px;font-weight:900;letter-spacing:.26em;text-transform:uppercase;color:var(--coral);margin-bottom:16px}
+.foot-cols a,.foot-cols p{display:block;color:rgba(255,246,236,.88);font-size:16.5px;margin-bottom:9px}
+.foot-cols a:hover{color:var(--coral)}
+.foot-cols a.active{color:var(--coral)}
+.foot-bottom{max-width:1200px;margin:52px auto 0;padding-top:24px;border-top:1px solid rgba(255,246,236,.22);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,246,236,.65);font-weight:700}
+@media(max-width:640px){
+  body{font-size:17px}
+  .orbit{height:46vh}
+  .arch-wrap{transform:translateY(52%)}
+}
+</style>
+</head>
+<body>
+
+<div id="preloader" aria-hidden="true"><div class="pct" id="pct">0%</div></div>
+
+<header>
+  <div class="head-left">
+    <span class="pill-btn filled">EN</span>
+    <a class="pill-btn" href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">INSTAGRAM</a>
+  </div>
+  <a class="logo" href="#top" aria-label="BUBU Care home">
+    <span class="blob"><span>BUBU</span></span>
+    <div class="tag">Little Care. Big Adventures.</div>
+  </a>
+  <button class="pill-btn" id="menu-open" aria-label="Open menu">MENU</button>
+</header>
+
+<div id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="pill-btn filled">EN</span>
+    <a class="logo" href="#top">
+      <span class="blob"><span>BUBU</span></span>
+      <div class="tag">Little Care. Big Adventures.</div>
+    </a>
+    <button class="pill-btn" id="menu-close" aria-label="Close menu">CLOSE</button>
+  </div>
+  <nav>
+    <a href="#top" class="active"><span class="diamond">◆</span>Home</a>
+    <a href="#products"><span class="diamond">◆</span>Products</a>
+    <a href="#friends"><span class="diamond">◆</span>Characters</a>
+    <a href="#care"><span class="diamond">◆</span>Our Care</a>
+    <a href="#about"><span class="diamond">◆</span>About</a>
+  </nav>
+  <div class="menu-sub">
+    <a href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="#contact">Contact</a>
+    <a href="#products">Shop — Launching Soon</a>
+  </div>
+  <div class="menu-foot">BUBU Care ◆ Made in India</div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <p class="eyebrow">Gentle baby &amp; kids care ◆ Made in India</p>
+    <div class="orbit" id="orbit" aria-label="BUBU product carousel"></div>
+    <div class="arch-wrap" aria-hidden="true">
+      <div class="arch">
+        <svg class="ring" viewBox="0 0 200 200">
+          <defs><path id="ringpath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#ringpath">Little Care ◆ Big Love ◆ Little Care ◆ Big Love ◆</textPath></text>
+        </svg>
+        <div class="scroll-cue">Scroll to discover<span class="arr">↓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee-track"></div></div>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="sec-head reveal">
+      <p class="eyebrow">The range ◆ One gentle routine</p>
+      <h2 class="title">Our <em>products</em></h2>
+      <p class="lede">Five everyday essentials for bath time, hair time and sunny days — fragrance-free, honest formulas made for little skin and the parents who read every label.</p>
+    </div>
+  </section>
+  <div class="prod-row" id="prod-row"></div>
+  <section style="padding-top:10px">
+    <div class="cta-row reveal">
+      <a class="btn" href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">Follow the launch ↗</a>
+      <span class="cta-note">Launching soon — first drops announced on Instagram.</span>
+    </div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section id="friends">
+    <div class="sec-head reveal">
+      <p class="eyebrow">The BUBU universe</p>
+      <h2 class="title">Meet the <em>friends</em></h2>
+      <p class="lede">Every BUBU bottle comes with a friend. Five little characters, five little adventures — one for every step of the routine.</p>
+    </div>
+    <div class="friends" id="friends-grid"></div>
+  </section>
+
+  <!-- OUR CARE -->
+  <section id="care">
+    <div class="sec-head reveal">
+      <p class="eyebrow">How we make it</p>
+      <h2 class="title">Our <em>care</em></h2>
+      <p class="lede">No loud claims, no mystery ingredients. Just gentle, honest care — formulated for babies and kids, priced for real families.</p>
+    </div>
+    <div class="care-grid">
+      <div class="care-card reveal"><div class="num">01</div><h3>Fragrance-free</h3><p>Our water-based formulas skip added fragrance, so nothing unnecessary touches little skin.</p></div>
+      <div class="care-card reveal"><div class="num">02</div><h3>No-tears bath time</h3><p>A gentle no-tears shampoo and bubble-fun body wash turn bath time into play time.</p></div>
+      <div class="care-card reveal"><div class="num">03</div><h3>Honest labels</h3><p>Read the label, then relax. What is inside is printed plainly — no fine-print surprises.</p></div>
+      <div class="care-card reveal"><div class="num">04</div><h3>Made in India</h3><p>Formulated and made in India, for Indian weather, water and little adventurers.</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-art reveal">
+        <div class="overlay">Our land,<br><em>one little bottle</em><br>at a time</div>
+      </div>
+      <div class="about-copy reveal">
+        <p class="eyebrow">About BUBU</p>
+        <h2 class="title" style="font-size:clamp(36px,5.5vw,64px)">Little care.<br><em>Big adventures.</em></h2>
+        <p>BUBU started with a simple question every parent asks in the baby aisle: why is gentle care so hard to trust — and so hard to afford?</p>
+        <p>So we built the range we wanted on our own shelves. Honest, fragrance-free essentials with friendly faces on every bottle, made in India and priced for everyday family life.</p>
+        <p>Because the small moments — bath bubbles, bedtime lotion, the first sunny day out — are the big adventures.</p>
+        <p class="sig">— Team BUBU</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="reveal">
+      <p class="eyebrow">Say hello</p>
+      <h2 class="title">Talk to <em>us</em></h2>
+      <p class="lede">For launch updates, collaborations and parent questions, find us on Instagram. We read every message.</p>
+      <a class="btn" href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">@bububabyindia ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-word">BUBU <em>Care</em></div>
+  <div class="foot-cols">
+    <div>
+      <h4>Explore</h4>
+      <a href="#top" class="active">◆ Home</a>
+      <a href="#products">Products</a>
+      <a href="#friends">Characters</a>
+      <a href="#care">Our Care</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Brand</h4>
+      <p>BUBU Care</p>
+      <p>Gentle baby &amp; kids care</p>
+      <p>Made in India</p>
+    </div>
+    <div>
+      <h4>Follow us</h4>
+      <a href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>For launch updates and collaborations, write to us on Instagram.</p>
+      <a href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">@bububabyindia</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 BUBU Care</span>
+    <span>Little Care ◆ Big Love</span>
+  </div>
+</footer>
+
+<script>
+const PRODUCTS = [
+  {name:'Kids Shampoo', short:'Shampoo', type:'pump', body:'#EAF6FC', pump:'#4FA8D5', label:'#2E6E9E',
+   sub:'Tangle-Free & Happy Hair', labelSub:'No Tears Formula', size:'200 ml',
+   chips:['200 ml','No Tears Formula'], card:'bg-sky', friend:'Pip the Penguin'},
+  {name:'Kids Conditioner', short:'Conditioner', type:'pump', body:'#F0F8E4', pump:'#6DBE45', label:'#4A7A34',
+   sub:'Soft & Silky Always', labelSub:'Nourishing Care', size:'200 ml',
+   chips:['200 ml','Nourishing Care'], card:'bg-mint', friend:'Bobo the Bear'},
+  {name:'Kids Body Wash', short:'Body Wash', type:'tube', body:'#FFF3C4', pump:'#F5A623', label:'#8A5A12',
+   sub:'Bubble Fun All Day', labelSub:'Gentle Cleanse', size:'200 ml',
+   chips:['200 ml','Gentle Cleanse'], card:'bg-butter', friend:'Dodo the Duck'},
+  {name:'Kids Body Lotion', short:'Body Lotion', type:'pump', body:'#F1EAFB', pump:'#9B7ED9', label:'#6B4FA1',
+   sub:'All Day Moisture', labelSub:'Soft & Smooth', size:'200 ml',
+   chips:['200 ml','Soft & Smooth'], card:'bg-lavender', friend:'Bella the Bunny'},
+  {name:'Kids Sunscreen', short:'Sunscreen', type:'tube', body:'#E2F4FA', pump:'#57B8D6', label:'#2E7E9E',
+   sub:'Sun-safe play, tear-free days', labelSub:'SPF 50+ UVA/UVB', size:'50 ml',
+   chips:['50 ml','SPF 50+'], card:'bg-aqua', friend:'Dino the Dinosaur'},
+];
+
+function bottleSVG(p){
+  const label = `
+    <ellipse cx="100" cy="${p.type==='pump'?152:112}" rx="40" ry="21" fill="#E8C39A"/>
+    <text x="100" y="${p.type==='pump'?161:121}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="21" fill="#fff" letter-spacing="1">BUBU</text>
+    <text x="100" y="${p.type==='pump'?205:162}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="19" fill="${p.label}">Kids</text>
+    <text x="100" y="${p.type==='pump'?230:187}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${p.short.length>9?16:19}" fill="${p.label}">${p.short}</text>
+    <text x="100" y="${p.type==='pump'?262:218}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12.5" fill="${p.label}" opacity=".8">${p.labelSub}</text>
+    <text x="100" y="${p.type==='pump'?312:262}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="${p.label}" opacity=".65">${p.size}</text>`;
+  if(p.type==='pump'){
+    return `<svg class="bottle" viewBox="0 0 200 350" role="img" aria-label="BUBU ${p.name}">
+      <path d="M62 18 h52 a10 10 0 0 1 10 10 v6 h-34 v22 h-28 z" fill="${p.pump}"/>
+      <rect x="86" y="52" width="28" height="26" rx="5" fill="${p.pump}"/>
+      <rect x="78" y="76" width="44" height="16" rx="6" fill="${p.pump}" opacity=".75"/>
+      <rect x="34" y="92" width="132" height="244" rx="36" fill="${p.body}"/>
+      <rect x="34" y="92" width="132" height="244" rx="36" fill="none" stroke="rgba(92,58,46,.14)" stroke-width="2"/>
+      ${label}
+      <path d="M52 120 q-8 90 2 180" stroke="rgba(255,255,255,.55)" stroke-width="9" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+  return `<svg class="bottle" viewBox="0 0 200 350" role="img" aria-label="BUBU ${p.name}">
+    <path d="M48 30 h104 l10 240 a14 14 0 0 1 -14 15 h-96 a14 14 0 0 1 -14 -15 z" fill="${p.body}"/>
+    <path d="M48 30 h104 l2 26 h-108 z" fill="${p.pump}" opacity=".55"/>
+    <rect x="58" y="288" width="84" height="40" rx="10" fill="${p.pump}"/>
+    ${label}
+    <path d="M60 80 q-6 90 0 180" stroke="rgba(255,255,255,.5)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* Hero orbit carousel */
+const orbit = document.getElementById('orbit');
+const orbitItems = PRODUCTS.map((p,i)=>{
+  const el = document.createElement('div');
+  el.className = 'item';
+  el.innerHTML = bottleSVG(p) + `<div class="cap">${p.name}</div>`;
+  el.addEventListener('click', ()=> document.getElementById('products').scrollIntoView({behavior:'smooth'}));
+  orbit.appendChild(el);
+  return {el, base:(i/PRODUCTS.length)*Math.PI*2};
+});
+let angle = 0, paused = false;
+orbit.addEventListener('pointerenter', ()=> paused = true);
+orbit.addEventListener('pointerleave', ()=> paused = false);
+function tick(){
+  if(!paused) angle += 0.0035;
+  const spread = Math.min(window.innerWidth*0.36, 430);
+  let best = null, bestDepth = -2;
+  orbitItems.forEach(({el,base})=>{
+    const a = base + angle;
+    const depth = Math.cos(a);            /* 1 = front, -1 = back */
+    const x = Math.sin(a) * spread;
+    const scale = 0.60 + 0.42 * ((depth+1)/2);
+    const y = (1-depth) * 16;
+    el.style.transform = `translate(-50%,-50%) translateX(${x}px) translateY(${y}px) rotate(${-9 + Math.sin(a)*7}deg) scale(${scale})`;
+    el.style.opacity = 0.35 + 0.65*((depth+1)/2);
+    el.style.filter = `blur(${(1-(depth+1)/2)*3.2}px)`;
+    el.style.zIndex = Math.round((depth+1)*10);
+    if(depth > bestDepth){ bestDepth = depth; best = el; }
+  });
+  orbitItems.forEach(({el})=> el.classList.toggle('center', el===best));
+  requestAnimationFrame(tick);
+}
+tick();
+
+/* Product cards */
+document.getElementById('prod-row').innerHTML = PRODUCTS.map(p=>`
+  <article class="prod-card ${p.card} reveal">
+    ${bottleSVG(p)}
+    <h3>${p.name}</h3>
+    <div class="sub">${p.sub}</div>
+    <div class="chips">${p.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+    <div class="friend">With <b>${p.friend}</b></div>
+  </article>`).join('');
+
+/* Characters */
+const FACES = {
+  dino:`<svg viewBox="0 0 100 100" width="84" height="84"><path d="M28 22 l7-12 6 11 8-13 6 12 9-11 5 13" fill="#F5A623"/><circle cx="50" cy="56" r="34" fill="#7CC24A"/><ellipse cx="50" cy="70" rx="19" ry="14" fill="#DFF2C8"/><circle cx="38" cy="50" r="5" fill="#33302B"/><circle cx="62" cy="50" r="5" fill="#33302B"/><circle cx="40" cy="48" r="1.8" fill="#fff"/><circle cx="64" cy="48" r="1.8" fill="#fff"/><path d="M40 68 q10 8 20 0" stroke="#4A7A34" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="29" cy="63" r="5" fill="#F6B8C1" opacity=".8"/><circle cx="71" cy="63" r="5" fill="#F6B8C1" opacity=".8"/></svg>`,
+  duck:`<svg viewBox="0 0 100 100" width="84" height="84"><path d="M50 14 q4 10 -4 14 q12 2 14-8" fill="#F5C93F"/><circle cx="50" cy="56" r="34" fill="#FFD94D"/><ellipse cx="50" cy="66" rx="15" ry="9" fill="#F59E2C"/><path d="M35 66 h30" stroke="#D97E12" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="48" r="5" fill="#33302B"/><circle cx="62" cy="48" r="5" fill="#33302B"/><circle cx="40" cy="46" r="1.8" fill="#fff"/><circle cx="64" cy="46" r="1.8" fill="#fff"/><circle cx="28" cy="60" r="5" fill="#F6B8C1" opacity=".85"/><circle cx="72" cy="60" r="5" fill="#F6B8C1" opacity=".85"/></svg>`,
+  bunny:`<svg viewBox="0 0 100 100" width="84" height="84"><ellipse cx="36" cy="24" rx="9" ry="21" fill="#C9B3EC" transform="rotate(-10 36 24)"/><ellipse cx="64" cy="24" rx="9" ry="21" fill="#C9B3EC" transform="rotate(10 64 24)"/><ellipse cx="36" cy="26" rx="4.5" ry="14" fill="#F6C6D8" transform="rotate(-10 36 26)"/><ellipse cx="64" cy="26" rx="4.5" ry="14" fill="#F6C6D8" transform="rotate(10 64 26)"/><circle cx="50" cy="62" r="31" fill="#EFE8FB"/><path d="M36 58 q4 4 8 0 M56 58 q4 4 8 0" stroke="#6B4FA1" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M47 68 h6 l-3 4 z" fill="#E88CA5"/><path d="M50 72 q0 5 -6 5 M50 72 q0 5 6 5" stroke="#6B4FA1" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="31" cy="68" r="5" fill="#F6B8C1" opacity=".85"/><circle cx="69" cy="68" r="5" fill="#F6B8C1" opacity=".85"/></svg>`,
+  penguin:`<svg viewBox="0 0 100 100" width="84" height="84"><circle cx="50" cy="54" r="35" fill="#3E5C76"/><ellipse cx="50" cy="62" rx="23" ry="25" fill="#FFFDF8"/><circle cx="39" cy="48" r="5" fill="#33302B"/><circle cx="61" cy="48" r="5" fill="#33302B"/><circle cx="41" cy="46" r="1.8" fill="#fff"/><circle cx="63" cy="46" r="1.8" fill="#fff"/><path d="M43 57 h14 l-7 8 z" fill="#F59E2C"/><circle cx="30" cy="58" r="5" fill="#F6B8C1" opacity=".8"/><circle cx="70" cy="58" r="5" fill="#F6B8C1" opacity=".8"/></svg>`,
+  bear:`<svg viewBox="0 0 100 100" width="84" height="84"><circle cx="27" cy="30" r="13" fill="#B07B4F"/><circle cx="73" cy="30" r="13" fill="#B07B4F"/><circle cx="27" cy="30" r="6.5" fill="#E8C39A"/><circle cx="73" cy="30" r="6.5" fill="#E8C39A"/><circle cx="50" cy="58" r="33" fill="#C08A5A"/><ellipse cx="50" cy="70" rx="16" ry="12" fill="#F0DCC0"/><circle cx="38" cy="52" r="5" fill="#33302B"/><circle cx="62" cy="52" r="5" fill="#33302B"/><circle cx="40" cy="50" r="1.8" fill="#fff"/><circle cx="64" cy="50" r="1.8" fill="#fff"/><ellipse cx="50" cy="66" rx="5.5" ry="4" fill="#5C3A2E"/><path d="M50 70 q0 6 -7 6 M50 70 q0 6 7 6" stroke="#5C3A2E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+};
+const FRIENDS = [
+  {face:'dino', name:'Dino', who:'The Dinosaur', line:'“Wakes up early to say hello to the sunshine.”', makes:'Kids Sunscreen', card:'bg-aqua'},
+  {face:'duck', name:'Dodo', who:'The Duck', line:'“Travels the galaxy in a little UFO.”', makes:'Kids Body Wash', card:'bg-butter'},
+  {face:'bunny', name:'Bella', who:'The Bunny', line:'“Lives among the clouds, light as a dream.”', makes:'Kids Body Lotion', card:'bg-lavender'},
+  {face:'penguin', name:'Pip', who:'The Penguin', line:'“Can never have too many bubbles.”', makes:'Kids Shampoo', card:'bg-sky'},
+  {face:'bear', name:'Bobo', who:'The Bear', line:'“Loves bedtime stories and the softest snuggles.”', makes:'Kids Conditioner', card:'bg-mint'},
+];
+document.getElementById('friends-grid').innerHTML = FRIENDS.map(f=>`
+  <article class="friend-card ${f.card} reveal">
+    <div class="face">${FACES[f.face]}</div>
+    <h3>${f.name}</h3>
+    <div class="who">${f.who}</div>
+    <p>${f.line}</p>
+    <div class="makes">◆ ${f.makes}</div>
+  </article>`).join('');
+
+/* Marquee */
+const words = ['Little Care','Big Love','Fragrance-Free','No-Tears Bath Time','Made in India','Honest Labels'];
+const seq = words.map(w=>`<span>${w}</span><span class="diamond">◆</span>`).join('');
+document.getElementById('marquee-track').innerHTML = seq + seq;
+
+/* Menu */
+const menu = document.getElementById('menu');
+function setMenu(open){
+  menu.classList.toggle('open', open);
+  menu.setAttribute('aria-hidden', String(!open));
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+document.getElementById('menu-open').addEventListener('click', ()=> setMenu(true));
+document.getElementById('menu-close').addEventListener('click', ()=> setMenu(false));
+menu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> setMenu(false)));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') setMenu(false); });
+
+/* Scroll reveal */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+/* Hero + contact stars */
+function sprinkle(host, n){
+  for(let i=0;i<n;i++){
+    const s = document.createElement('span');
+    s.className = 'hero-star';
+    s.textContent = '★';
+    s.style.left = (4 + Math.random()*92) + '%';
+    s.style.top = (8 + Math.random()*55) + '%';
+    s.style.fontSize = (13 + Math.random()*20) + 'px';
+    s.style.animationDelay = (Math.random()*3) + 's';
+    host.appendChild(s);
+  }
+}
+sprinkle(document.querySelector('.hero'), 14);
+
+/* Preloader */
+(function(){
+  const pre = document.getElementById('preloader');
+  const pct = document.getElementById('pct');
+  const shapes = ['★','●','◆','✿'];
+  const colors = ['#F2703F','#7CC24A','#9B7ED9','#57B8D6','#F5C93F'];
+  for(let i=0;i<22;i++){
+    const s = document.createElement('span');
+    s.className = 'fall';
+    s.textContent = shapes[i % shapes.length];
+    s.style.left = Math.random()*100 + '%';
+    s.style.color = colors[i % colors.length];
+    s.style.fontSize = (16 + Math.random()*26) + 'px';
+    s.style.animationDuration = (1.6 + Math.random()*1.8) + 's';
+    s.style.animationDelay = (Math.random()*.5) + 's';
+    pre.appendChild(s);
+  }
+  let n = 0;
+  const iv = setInterval(()=>{
+    n = Math.min(100, n + Math.ceil(Math.random()*14));
+    pct.textContent = n + '%';
+    if(n >= 100){ clearInterval(iv); setTimeout(()=> pre.classList.add('done'), 220); }
+  }, 90);
+})();
+</script>
+</body>
+</html>
