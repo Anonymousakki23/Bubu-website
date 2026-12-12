@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Characters | BUBU Care</title>
+<meta name="description" content="Meet the BUBU friends — Dino, Dodo, Bella, Pip and Bobo. One little character for every step of the routine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,500;1,6..96,700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="preloader" aria-hidden="true"><div class="pct">0%</div></div>
+<div id="curtain" aria-hidden="true"></div>
+
+<div class="band on-dark">
+  <header style="padding-left:0;padding-right:0;top:0">
+    <div class="head-side"><span class="lang">हिं</span><span class="lang filled">EN</span></div>
+    <a class="logo" href="index.html" aria-label="BUBU Care home">
+      <span class="blob"><span>BUBU</span></span>
+      <div class="tag">Little Care. Big Adventures.</div>
+    </a>
+    <div class="head-side right">
+      <button class="menu-btn" id="menu-open" aria-label="Open menu">
+        <span class="pill">MENU</span><span class="dot">◆</span>
+      </button>
+    </div>
+  </header>
+  <h1>Characters</h1>
+  <div class="hero-card reveal" style="background:linear-gradient(150deg,var(--lavender),#F6EFFF 45%,var(--butter))">
+    <div class="overlay">Five little friends,<br><em>five little adventures</em></div>
+  </div>
+</div>
+
+<main class="page-body">
+  <div class="intro reveal">
+    <div class="divider">◆</div>
+    <p>Every BUBU bottle comes with a friend. Meet the BUBU Universe — one character for every step of the routine, from the first bubble to bedtime stories.</p>
+  </div>
+  <div id="entries" style="margin-top:30px"></div>
+</main>
+
+<footer>
+  <div class="foot-word">BUBU <em>Care</em></div>
+  <div class="foot-cols">
+    <div>
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="friends.html" class="active">◆ Characters</a>
+      <a href="care.html">Our Care</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contacts</a>
+    </div>
+    <div>
+      <h4>Brand</h4>
+      <p>BUBU Care</p>
+      <p>Gentle baby &amp; kids care</p>
+      <p>Made in India</p>
+    </div>
+    <div>
+      <h4>Follow us</h4>
+      <a href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>For launch updates and collaborations, write to us on Instagram.</p>
+      <a href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">@bububabyindia</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 BUBU Care</span>
+    <span>Little Care ◆ Big Love</span>
+  </div>
+</footer>
+
+<div id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <div class="head-side"><span class="lang">हिं</span><span class="lang filled">EN</span></div>
+    <a class="logo" href="index.html">
+      <span class="blob"><span>BUBU</span></span>
+      <div class="tag">Little Care. Big Adventures.</div>
+    </a>
+    <div class="head-side right">
+      <button class="menu-btn" id="menu-close" aria-label="Close menu">
+        <span class="pill">CLOSE</span><span class="dot">✕</span>
+      </button>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html"><span class="diamond">◆</span>Home</a>
+    <a href="products.html"><span class="diamond">◆</span>Products</a>
+    <a href="friends.html" class="active"><span class="diamond">◆</span>Characters</a>
+    <a href="care.html"><span class="diamond">◆</span>Our Care</a>
+  </nav>
+  <div class="menu-sub">
+    <a href="about.html">About</a>
+    <a href="contact.html">Contacts</a>
+    <a href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+  <div class="menu-foot">Little Care ◆ Big Love</div>
+</div>
+
+<script src="site.js"></script>
+<script>
+const FRIENDS = [
+  {face:'dino', name:'Dino', who:'The Dinosaur', line:'“Wakes up early to say hello to the sunshine.”', makes:'Kids Sunscreen', card:'bg-aqua', meta:['Sunny days','SPF 50+']},
+  {face:'duck', name:'Dodo', who:'The Duck', line:'“Travels the galaxy in a little UFO.”', makes:'Kids Body Wash', card:'bg-butter', meta:['Bath time','Bubble fun']},
+  {face:'bunny', name:'Bella', who:'The Bunny', line:'“Lives among the clouds, light as a dream.”', makes:'Kids Body Lotion', card:'bg-lavender', meta:['Bedtime','Soft & smooth']},
+  {face:'penguin', name:'Pip', who:'The Penguin', line:'“Can never have too many bubbles.”', makes:'Kids Shampoo', card:'bg-sky', meta:['Hair time','No tears']},
+  {face:'bear', name:'Bobo', who:'The Bear', line:'“Loves bedtime stories and the softest snuggles.”', makes:'Kids Conditioner', card:'bg-mint', meta:['Hair time','Soft & silky']},
+];
+document.getElementById('entries').innerHTML = FRIENDS.map((f,i)=>`
+  <article class="entry reveal">
+    <div class="num">0${i+1}</div>
+    <div class="face-card ${f.card}"><div class="face">${FACES[f.face]}</div></div>
+    <div class="entry-copy">
+      <h3>${f.name}</h3>
+      <div class="who">${f.who}</div>
+      <p class="line">${f.line}</p>
+      <div class="meta">
+        <span class="chip">◆ ${f.makes}</span>
+        ${f.meta.map(m=>`<span class="chip">${m}</span>`).join('')}
+      </div>
+    </div>
+  </article>`).join('');
+window.__observeReveals && window.__observeReveals();
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | BUBU Care</title>
+<meta name="description" content="The BUBU range — kids shampoo, conditioner, body wash, body lotion and sunscreen. Gentle, fragrance-free, made in India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,500;1,6..96,700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="preloader" aria-hidden="true"><div class="pct">0%</div></div>
+<div id="curtain" aria-hidden="true"></div>
+
+<div class="band on-dark">
+  <header style="padding-left:0;padding-right:0;top:0">
+    <div class="head-side"><span class="lang">हिं</span><span class="lang filled">EN</span></div>
+    <a class="logo" href="index.html" aria-label="BUBU Care home">
+      <span class="blob"><span>BUBU</span></span>
+      <div class="tag">Little Care. Big Adventures.</div>
+    </a>
+    <div class="head-side right">
+      <button class="menu-btn" id="menu-open" aria-label="Open menu">
+        <span class="pill">MENU</span><span class="dot">◆</span>
+      </button>
+    </div>
+  </header>
+  <h1>Products</h1>
+  <div class="hero-card reveal" style="background:linear-gradient(150deg,var(--butter),#FFF3D6 45%,var(--sky))">
+    <div class="overlay">Our care,<br><em>one little bottle</em> at a time</div>
+  </div>
+</div>
+
+<main class="page-body">
+  <div class="intro reveal">
+    <div class="divider">◆</div>
+    <p>Five everyday essentials for bath time, hair time and sunny days — fragrance-free, honest formulas made for little skin and the parents who read every label. Launching soon; first drops are announced on Instagram.</p>
+  </div>
+  <div id="cats"></div>
+</main>
+
+<div id="cat-pill"><span id="cat-pill-label">Bath Time</span><button id="cat-pill-top" aria-label="Back to top">↑</button></div>
+
+<footer>
+  <div class="foot-word">BUBU <em>Care</em></div>
+  <div class="foot-cols">
+    <div>
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">◆ Products</a>
+      <a href="friends.html">Characters</a>
+      <a href="care.html">Our Care</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contacts</a>
+    </div>
+    <div>
+      <h4>Brand</h4>
+      <p>BUBU Care</p>
+      <p>Gentle baby &amp; kids care</p>
+      <p>Made in India</p>
+    </div>
+    <div>
+      <h4>Follow us</h4>
+      <a href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>For launch updates and collaborations, write to us on Instagram.</p>
+      <a href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">@bububabyindia</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 BUBU Care</span>
+    <span>Little Care ◆ Big Love</span>
+  </div>
+</footer>
+
+<div id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <div class="head-side"><span class="lang">हिं</span><span class="lang filled">EN</span></div>
+    <a class="logo" href="index.html">
+      <span class="blob"><span>BUBU</span></span>
+      <div class="tag">Little Care. Big Adventures.</div>
+    </a>
+    <div class="head-side right">
+      <button class="menu-btn" id="menu-close" aria-label="Close menu">
+        <span class="pill">CLOSE</span><span class="dot">✕</span>
+      </button>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html"><span class="diamond">◆</span>Home</a>
+    <a href="products.html" class="active"><span class="diamond">◆</span>Products</a>
+    <a href="friends.html"><span class="diamond">◆</span>Characters</a>
+    <a href="care.html"><span class="diamond">◆</span>Our Care</a>
+  </nav>
+  <div class="menu-sub">
+    <a href="about.html">About</a>
+    <a href="contact.html">Contacts</a>
+    <a href="https://www.instagram.com/bububabyindia/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+  <div class="menu-foot">Little Care ◆ Big Love</div>
+</div>
+
+<script src="site.js"></script>
+<script>
+const CATS = [
+  {name:'Bath Time', sub:'Bubble fun, minus the tears'},
+  {name:'Hair Care', sub:'Tangle-free & happy hair'},
+  {name:'Skin & Sun', sub:'Soft, smooth, sun-safe'},
+];
+document.getElementById('cats').innerHTML = CATS.map(c=>{
+  const cards = PRODUCTS.filter(p=>p.cat===c.name).map(p=>`
+    <article class="prod-card ${p.card} reveal">
+      ${bottleSVG(p)}
+      <h3>${p.name}</h3>
+      <div class="sub">${p.sub}</div>
+      <div class="chips">${p.chips.map(ch=>`<span class="chip">${ch}</span>`).join('')}</div>
+      <div class="friend">With <b>${p.friend}</b></div>
+    </article>`).join('');
+  return `<section class="cat" data-cat="${c.name}">
+    <h2 class="reveal">${c.name}</h2>
+    <div class="cat-sub reveal">${c.sub}</div>
+  </section>
+  <div class="prod-row">${cards}</div>`;
+}).join('');
+window.__observeReveals && window.__observeReveals();
+
+/* Floating category pill */
+const pill = document.getElementById('cat-pill');
+const pillLabel = document.getElementById('cat-pill-label');
+const catEls = [...document.querySelectorAll('.cat')];
+function onScrollPill(){
+  const y = window.scrollY + window.innerHeight * 0.45;
+  let current = null;
+  catEls.forEach(el=>{ if(el.offsetTop <= y) current = el.dataset.cat; });
+  if(current && window.scrollY > 500){
+    pillLabel.textContent = current;
+    pill.classList.add('show');
+  } else {
+    pill.classList.remove('show');
+  }
+}
+window.addEventListener('scroll', onScrollPill, {passive:true});
+onScrollPill();
+document.getElementById('cat-pill-top').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+</body>
+</html>
