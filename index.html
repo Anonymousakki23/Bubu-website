@@ -100,9 +100,12 @@ sprinkle(document.getElementById('hero-stage'), 14);
     box.classList.add('done');
     setTimeout(()=> box.hidden = true, 650);
   }
+  player.addEventListener('playing', ()=>{
+    if(player.videoWidth > 0) box.hidden = false;
+  }, {once:true});
   player.addEventListener('canplay', ()=>{
-    box.hidden = false;
-    player.play().catch(close);
+    player.play().catch(()=>{ box.hidden = true; });
+    setTimeout(()=>{ if(player.paused || player.videoWidth === 0) box.hidden = true; }, 2500);
   }, {once:true});
   player.addEventListener('ended', close);
   player.addEventListener('error', ()=>{ box.hidden = true; });
