@@ -161,7 +161,7 @@ try {
   const canvas = document.getElementById('hero-3d');
   const renderer = makeRenderer(canvas, true);
   const scene = studioScene(renderer);
-  scene.fog = new THREE.Fog(0xFFF6EC, 11, 18);
+  scene.fog = new THREE.Fog(0xFFF6EC, 13, 24);
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   camera.position.set(0, 2.6, 10.6);
   camera.lookAt(0, 1.45, 0);
@@ -189,6 +189,8 @@ try {
     renderer.setSize(w, h, false);
     camera.aspect = w/h;
     camera.position.z = Math.min(20, 10.6 / Math.min(1, (w/h) / 1.25));
+    scene.fog.near = camera.position.z + 2.5;
+    scene.fog.far = camera.position.z + 13;
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize);

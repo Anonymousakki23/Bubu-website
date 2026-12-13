@@ -22,7 +22,7 @@ function labelTexture(p){
   const cx = W/2;
   /* tan blob logo */
   x.save();
-  x.translate(cx, 215); x.rotate(-0.035);
+  x.translate(cx, 305); x.rotate(-0.035);
   x.fillStyle = '#E8C39A';
   x.beginPath(); x.ellipse(0,0,148,78,0,0,Math.PI*2); x.fill();
   x.fillStyle = '#FFFFFF';
@@ -32,7 +32,7 @@ function labelTexture(p){
   x.restore();
 
   /* character face */
-  const fy = 420;
+  const fy = 505;
   x.fillStyle = FACE_COLORS[p.friend] || '#E8C39A';
   x.beginPath(); x.arc(cx, fy, 74, 0, Math.PI*2); x.fill();
   x.fillStyle = 'rgba(255,253,248,.85)';
@@ -52,15 +52,15 @@ function labelTexture(p){
   /* product name */
   x.fillStyle = p.label; x.textAlign = 'center';
   x.font = '900 58px Nunito, sans-serif';
-  x.fillText('Kids', cx, 610);
+  x.fillText('Kids', cx, 695);
   x.font = `900 ${p.short.length > 9 ? 50 : 62}px Nunito, sans-serif`;
-  x.fillText(p.short, cx, 700);
+  x.fillText(p.short, cx, 778);
   x.font = '700 33px Nunito, sans-serif';
   x.globalAlpha = .82;
-  x.fillText(p.labelSub, cx, 782);
+  x.fillText(p.labelSub, cx, 852);
   x.globalAlpha = .65;
   x.font = '800 38px Nunito, sans-serif';
-  x.fillText(p.size, cx, 920);
+  x.fillText(p.size, cx, 950);
   x.globalAlpha = 1;
 
   /* stars + bubbles */
@@ -89,7 +89,7 @@ function labelTexture(p){
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
-  tex.offset.x = 0.5;              /* design centre faces +Z */
+  tex.offset.x = 0.32;              /* design centre faces +Z */
   tex.wrapS = THREE.RepeatWrapping;
   return tex;
 }
@@ -99,6 +99,16 @@ function plastic(color, rough = 0.32){
     color, roughness: rough, metalness: 0,
     clearcoat: 0.65, clearcoatRoughness: 0.35
   });
+}
+
+
+function remapV(geo, y0, y1){
+  const pos = geo.attributes.position, uv = geo.attributes.uv;
+  for(let i=0;i<pos.count;i++){
+    uv.setY(i, THREE.MathUtils.clamp((pos.getY(i)-y0)/(y1-y0), 0, 1));
+  }
+  uv.needsUpdate = true;
+  return geo;
 }
 
 export function createBottle(p){
@@ -120,7 +130,7 @@ export function createBottle(p){
     pts.push(new THREE.Vector2(0.40, 2.26));
     pts.push(new THREE.Vector2(0.24, 2.34));
     pts.push(new THREE.Vector2(0.24, 2.44));
-    const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 72), bodyMat);
+    const body = new THREE.Mesh(remapV(new THREE.LatheGeometry(pts, 72), 0, 2.44), bodyMat);
     g.add(body);
 
     const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.30, 48), accent);
@@ -149,7 +159,7 @@ export function createBottle(p){
     pts.push(new THREE.Vector2(0.52, 2.78));
     pts.push(new THREE.Vector2(0.30, 2.96));
     pts.push(new THREE.Vector2(0.001, 3.0));
-    const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 72), bodyMat);
+    const body = new THREE.Mesh(remapV(new THREE.LatheGeometry(pts, 72), 0.30, 3.0), bodyMat);
     body.scale.z = 0.74;                       /* flattened tube */
     g.add(body);
     const crimp = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.16, 0.10), accent);
