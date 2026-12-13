@@ -70,6 +70,9 @@ header{position:absolute;top:0;left:0;right:0;z-index:60;display:flex;align-item
 
 /* ---------- Hero (single-screen, virtual-scroll orbit) ---------- */
 body.home{overflow:hidden;height:100svh}
+#hero-3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#hero-3d:active{cursor:grabbing}
+.prod-card .mockup{height:320px;margin:0 auto;display:block;filter:drop-shadow(0 22px 24px rgba(110,31,42,.20))}
 .hero-stage{position:relative;height:100svh;overflow:hidden;background:radial-gradient(ellipse 95% 65% at 50% 32%,#FFFDF8 0%,var(--cream) 72%)}
 .orbit{position:absolute;inset:0}
 .orbit .item{position:absolute;left:50%;top:42%;width:clamp(200px,30vw,340px);cursor:pointer;will-change:transform,opacity,filter}

@@ -184,7 +184,7 @@ const CATS = [
 document.getElementById('cats').innerHTML = CATS.map(c=>{
   const cards = PRODUCTS.filter(p=>p.cat===c.name).map(p=>`
     <article class="prod-card ${p.card} reveal">
-      ${bottleSVG(p)}
+      <img class="mockup" data-mockup="${p.name}" alt="BUBU ${p.name} 3D mockup">
       <h3>${p.name}</h3>
       <div class="sub">${p.sub}</div>
       <p class="problem"><b>${p.problem}</b> ${p.solution}</p>
@@ -218,6 +218,24 @@ function onScrollPill(){
 window.addEventListener('scroll', onScrollPill, {passive:true});
 onScrollPill();
 document.getElementById('cat-pill-top').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+/* Fill card images with rendered 3D mockups; SVG fallback if WebGL fails */
+try {
+  const { renderMockup } = await import('./mockups.js');
+  document.querySelectorAll('img[data-mockup]').forEach(img=>{
+    const p = PRODUCTS.find(x=>x.name === img.dataset.mockup);
+    if(p) img.src = renderMockup(p);
+  });
+} catch(err) {
+  document.querySelectorAll('img[data-mockup]').forEach(img=>{
+    const p = PRODUCTS.find(x=>x.name === img.dataset.mockup);
+    if(p) img.outerHTML = bottleSVG(p);
+  });
+}
 </script>
 </body>
 </html>

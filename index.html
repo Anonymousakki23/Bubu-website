@@ -16,7 +16,8 @@
 <div id="tooltip">Discover the product</div>
 
 <div class="hero-stage" id="hero-stage">
-  <div class="orbit" id="orbit" aria-label="BUBU product showcase. Scroll or swipe to explore the range."></div>
+  <canvas id="hero-3d" aria-label="BUBU product showcase. Scroll or swipe to explore the range."></canvas>
+  <div class="orbit" id="orbit" hidden></div>
 
   <div class="hero-caption" id="hero-caption" aria-live="polite">
     <div class="cap-kicker" id="cap-kicker">◆ Bath Time</div>
@@ -82,45 +83,13 @@
 </div>
 
 <script src="site.js"></script>
-<script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
 sprinkle(document.getElementById('hero-stage'), 14);
 
-/* Virtual-scroll orbit, like the reference: the page never scrolls,
-   wheel / swipe / keys rotate the product orbit with lerp inertia. */
-const orbit = document.getElementById('orbit');
-const tooltip = document.getElementById('tooltip');
 const STEP = Math.PI * 2 / PRODUCTS.length;
-const items = PRODUCTS.map((p,i)=>{
-  const el = document.createElement('div');
-  el.className = 'item';
-  el.innerHTML = bottleSVG(p);
-  el.addEventListener('click', ()=>{
-    if(Math.abs(nearestIndex() - i) % PRODUCTS.length === 0 || nearestIndex() === i){
-      location.href = 'products.html';
-    } else {
-      goTo(i);
-    }
-  });
-  el.addEventListener('pointerenter', ()=>{ tooltip.style.opacity = 1; });
-  el.addEventListener('pointerleave', ()=>{ tooltip.style.opacity = 0; });
-  orbit.appendChild(el);
-  return {el, base: i * STEP};
-});
-document.addEventListener('pointermove', e=>{
-  tooltip.style.left = e.clientX + 'px';
-  tooltip.style.top = e.clientY + 'px';
-});
-
-const dotsBox = document.getElementById('cap-dots');
-const dots = PRODUCTS.map((p,i)=>{
-  const d = document.createElement('button');
-  d.className = 'cap-dot';
-  d.setAttribute('aria-label', p.name);
-  d.addEventListener('click', ()=> goTo(i));
-  dotsBox.appendChild(d);
-  return d;
-});
-
 let angle = 0, target = -2 * STEP;   /* opens on Body Wash, intro spin settles there */
 function nearestIndex(){
   const n = PRODUCTS.length;
@@ -138,6 +107,15 @@ const capKicker = document.getElementById('cap-kicker');
 const capName = document.getElementById('cap-name');
 const capLine = document.getElementById('cap-line');
 const caption = document.getElementById('hero-caption');
+const dotsBox = document.getElementById('cap-dots');
+const dots = PRODUCTS.map((p,i)=>{
+  const d = document.createElement('button');
+  d.className = 'cap-dot';
+  d.setAttribute('aria-label', p.name);
+  d.addEventListener('click', ()=> goTo(i));
+  dotsBox.appendChild(d);
+  return d;
+});
 let shown = -1;
 function updateCaption(){
   const i = nearestIndex();
@@ -146,7 +124,7 @@ function updateCaption(){
   const p = PRODUCTS[i];
   caption.classList.add('swap');
   setTimeout(()=>{
-    capKicker.textContent = '◆ ' + p.cat + ' · with ' + p.friend;
+    capKicker.textContent = '\u25C6 ' + p.cat + ' \u00B7 with ' + p.friend;
     capName.textContent = p.name;
     capLine.textContent = p.benefit;
     caption.classList.remove('swap');
@@ -154,13 +132,12 @@ function updateCaption(){
   dots.forEach((d,j)=> d.classList.toggle('on', j === i));
 }
 
-/* Inputs: wheel, touch drag, keys */
+/* Inputs: wheel, touch drag, keys — virtual scroll, page never scrolls */
 window.addEventListener('wheel', e=>{
   if(document.getElementById('menu').classList.contains('open')) return;
   e.preventDefault();
   target -= e.deltaY * 0.0016;
 }, {passive:false});
-
 let touchY = null, touchX = null;
 window.addEventListener('touchstart', e=>{
   touchY = e.touches[0].clientY; touchX = e.touches[0].clientX;
@@ -168,9 +145,7 @@ window.addEventListener('touchstart', e=>{
 window.addEventListener('touchmove', e=>{
   if(document.getElementById('menu').classList.contains('open')) return;
   const y = e.touches[0].clientY, x = e.touches[0].clientX;
-  if(touchY !== null){
-    target -= ((touchY - y) + (touchX - x)) * 0.004;
-  }
+  if(touchY !== null) target -= ((touchY - y) + (touchX - x)) * 0.004;
   touchY = y; touchX = x;
   e.preventDefault();
 }, {passive:false});
@@ -179,27 +154,82 @@ window.addEventListener('keydown', e=>{
   if(e.key === 'ArrowUp' || e.key === 'ArrowLeft') target += STEP;
 });
 
-function tick(){
-  angle += (target - angle) * 0.065;               /* inertia / lerp */
-  const spread = Math.min(window.innerWidth * 0.42, 600);
-  items.forEach(({el, base})=>{
-    const a = base + angle;
-    const depth = Math.cos(a);
-    const front = (depth + 1) / 2;
-    const x = Math.sin(a) * spread;
-    const y = -(1 - front) * 44;
-    const scale = 0.52 + 0.62 * front;
-    const tilt = 22 * Math.max(0, depth);           /* clockwise tilt at centre */
-    el.style.transform = `translate(-50%,-50%) translateX(${x}px) translateY(${y}px) rotate(${tilt}deg) scale(${scale})`;
-    el.style.opacity = depth < -0.25 ? 0 : 0.25 + 0.75 * front;
-    el.style.filter = `blur(${(1-front)*3.4}px)`;
-    el.style.zIndex = Math.round(front * 10);
-    el.style.pointerEvents = depth < -0.25 ? 'none' : 'auto';
+/* 3D orbit scene */
+try {
+  const THREE = await import('three');
+  const { createBottle, makeRenderer, studioScene, blobShadow } = await import('./mockups.js');
+  const canvas = document.getElementById('hero-3d');
+  const renderer = makeRenderer(canvas, true);
+  const scene = studioScene(renderer);
+  scene.fog = new THREE.Fog(0xFFF6EC, 11, 18);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(0, 2.6, 10.6);
+  camera.lookAt(0, 1.45, 0);
+
+  const R = 3.55;
+  const ring = new THREE.Group();
+  scene.add(ring);
+  const bottles = PRODUCTS.map((p,i)=>{
+    const holder = new THREE.Group();
+    const a = i * STEP;
+    holder.position.set(Math.sin(a)*R, 0, Math.cos(a)*R);
+    const bottle = createBottle(p);
+    holder.add(bottle);
+    const shadow = blobShadow(0.95, 0.26);
+    holder.add(shadow);
+    ring.add(holder);
+    return {holder, bottle, base:a};
   });
-  updateCaption();
-  requestAnimationFrame(tick);
+  ring.position.y = 0.55;
+
+  canvas.addEventListener('click', ()=>{ location.href = 'products.html'; });
+
+  function resize(){
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h;
+    camera.position.z = w < 760 ? 13.5 : 10.6;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const clock = new THREE.Clock();
+  function tick(){
+    const t = clock.getElapsedTime();
+    angle += (target - angle) * 0.065;             /* inertia / lerp */
+    ring.rotation.y = angle;
+    bottles.forEach(({holder, bottle, base}, i)=>{
+      const worldA = base + angle;
+      const front = Math.max(0, Math.cos(worldA));
+      bottle.rotation.y = worldA + Math.sin(t*0.7 + i*1.7) * 0.10;
+      bottle.rotation.z = -0.36 * front;           /* clockwise tilt at centre */
+      bottle.position.y = Math.sin(t*1.1 + i*2.1) * 0.045;  /* gentle float */
+      const s = 0.86 + 0.30 * front;
+      holder.scale.setScalar(s);
+    });
+    updateCaption();
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  tick();
+} catch(err) {
+  /* WebGL/CDN fallback: static SVG row, caption still rotates */
+  const orbit = document.getElementById('orbit');
+  orbit.hidden = false;
+  orbit.style.display = 'flex';
+  orbit.style.alignItems = 'center';
+  orbit.style.justifyContent = 'center';
+  orbit.style.gap = '2vw';
+  orbit.style.paddingBottom = '24svh';
+  PRODUCTS.forEach(p=>{
+    const d = document.createElement('div');
+    d.style.width = 'min(220px,26vw)';
+    d.innerHTML = bottleSVG(p);
+    orbit.appendChild(d);
+  });
+  (function loop(){ angle += (target-angle)*0.065; updateCaption(); requestAnimationFrame(loop); })();
 }
-tick();
 </script>
 </body>
 </html>
