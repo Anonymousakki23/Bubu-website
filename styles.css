@@ -251,3 +251,23 @@ body.home .cat-pill{display:none}
   .orbit-item{width:min(230px,52vw);top:40%}
   .hero-caption{bottom:9svh}
 }
+
+/* ---------- Homepage refinement (13 Dec) ---------- */
+.hero-stage{--glow:#FFF3C4;background:radial-gradient(ellipse 62% 46% at 50% 40%,var(--glow) 0%,rgba(255,246,236,0) 70%),radial-gradient(ellipse 95% 65% at 50% 32%,#FFFDF8 0%,var(--cream) 74%);transition:background .8s ease}
+.orbit-item img{border-radius:0;box-shadow:none;filter:drop-shadow(0 26px 28px rgba(110,31,42,.28))}
+.prod-card .mockup{border-radius:0;filter:drop-shadow(0 18px 20px rgba(110,31,42,.24))}
+.hero-caption{bottom:19svh;background:rgba(255,251,243,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(110,31,42,.10);border-radius:28px;padding:20px 34px 18px;width:min(600px,92vw);box-shadow:0 18px 44px rgba(110,31,42,.12)}
+.cap-name{font-size:clamp(30px,5vw,48px)}
+.cap-line{font-size:clamp(16px,2.4vw,19px)}
+.cap-cta{margin-top:10px}
+.cap-dots{margin-top:14px}
+.scroll-cue{letter-spacing:.38em;font-size:11px;opacity:.92}
+.scroll-cue::after{content:'';display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--cream),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.55);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+.logo .tag{letter-spacing:.02em}
+.menu-btn .pill{padding:9px 20px}
+@media (max-width:760px){
+  .hero-caption{bottom:12svh;padding:16px 22px 14px;border-radius:24px}
+  .orbit-item{top:37%}
+  .scroll-cue{display:none}
+}
