@@ -24,9 +24,9 @@ function labelTexture(p){
   x.save();
   x.translate(cx, 215); x.rotate(-0.035);
   x.fillStyle = '#E8C39A';
-  x.beginPath(); x.ellipse(0,0,185,92,0,0,Math.PI*2); x.fill();
+  x.beginPath(); x.ellipse(0,0,148,78,0,0,Math.PI*2); x.fill();
   x.fillStyle = '#FFFFFF';
-  x.font = '900 104px Nunito, sans-serif';
+  x.font = '900 84px Nunito, sans-serif';
   x.textAlign = 'center'; x.textBaseline = 'middle';
   x.fillText('BUBU', 0, 6);
   x.restore();
@@ -51,11 +51,11 @@ function labelTexture(p){
 
   /* product name */
   x.fillStyle = p.label; x.textAlign = 'center';
-  x.font = '900 74px Nunito, sans-serif';
+  x.font = '900 58px Nunito, sans-serif';
   x.fillText('Kids', cx, 610);
-  x.font = `900 ${p.short.length > 9 ? 66 : 80}px Nunito, sans-serif`;
+  x.font = `900 ${p.short.length > 9 ? 50 : 62}px Nunito, sans-serif`;
   x.fillText(p.short, cx, 700);
-  x.font = '700 40px Nunito, sans-serif';
+  x.font = '700 33px Nunito, sans-serif';
   x.globalAlpha = .82;
   x.fillText(p.labelSub, cx, 782);
   x.globalAlpha = .65;
@@ -65,7 +65,7 @@ function labelTexture(p){
 
   /* stars + bubbles */
   x.fillStyle = '#F5C93F';
-  [[cx+215,330,20],[cx-230,520,15],[cx+205,640,13]].forEach(([sx,sy,r])=>{
+  [[cx+175,330,17],[cx-185,520,13],[cx+168,640,11]].forEach(([sx,sy,r])=>{
     x.save(); x.translate(sx,sy); x.beginPath();
     for(let i=0;i<10;i++){
       const a = i*Math.PI/5 - Math.PI/2, rr = i%2 ? r*.45 : r;
@@ -74,7 +74,7 @@ function labelTexture(p){
     x.closePath(); x.fill(); x.restore();
   });
   x.fillStyle = 'rgba(255,255,255,.5)';
-  [[cx-205,300,17],[cx-165,355,11],[cx+225,470,13]].forEach(([bx,by,r])=>{
+  [[cx-170,300,14],[cx-138,355,9],[cx+182,470,11]].forEach(([bx,by,r])=>{
     x.beginPath(); x.arc(bx,by,r,0,Math.PI*2); x.fill();
   });
 
@@ -212,7 +212,7 @@ export function renderMockup(p, w = 640, h = 800){
   camera.position.set(1.15, 2.05, 7.4);
   camera.lookAt(0, 1.5, 0);
   const bottle = createBottle(p);
-  bottle.rotation.y = -0.42;
+  bottle.rotation.y = -0.16;
   bottle.rotation.z = 0.045;
   scene.add(bottle);
   scene.add(blobShadow(0.95, 0.30));

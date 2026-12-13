@@ -233,3 +233,5 @@ header.hidden{transform:translateY(-115%)}
 .trust-strip{max-width:1200px;margin:64px auto 0;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .trust-strip span{border:1.5px solid rgba(110,31,42,.4);border-radius:999px;padding:10px 22px;font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
 .trust-strip span b{color:var(--orange)}
+
+body.home .cat-pill{display:none}
