@@ -235,3 +235,12 @@ header.hidden{transform:translateY(-115%)}
 .trust-strip span b{color:var(--orange)}
 
 body.home .cat-pill{display:none}
+
+.orbit{position:absolute;inset:0;overflow:hidden}
+.orbit-item{position:absolute;left:50%;top:46%;width:min(300px,62vw);cursor:pointer;will-change:transform,filter,opacity}
+.orbit-item img{width:100%;display:block;border-radius:28px;box-shadow:0 34px 60px rgba(110,31,42,.22)}
+.intro-video{position:fixed;inset:0;z-index:120;background:#FFF6EC;display:grid;place-items:center;transition:opacity .6s ease}
+.intro-video.done{opacity:0;pointer-events:none}
+.intro-video video{width:100%;height:100%;object-fit:cover}
+.intro-skip{position:absolute;right:22px;bottom:26px;padding:11px 22px;border:0;border-radius:999px;background:rgba(110,31,42,.85);color:#FFF6EC;font:800 14px Nunito,sans-serif;cursor:pointer}
+.prod-card .mockup{border-radius:22px}
